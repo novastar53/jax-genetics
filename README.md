@@ -14,7 +14,7 @@ uv run python lessons/01_foundations/01_single_locus_inheritance.py
 
 Open [Lesson 1](lessons/01_foundations/01_single_locus_inheritance.py) in your editor. Each Python file contains the theory, experiment instructions, and code for one lesson. Work through the exercise, run the file with `uv run python <lesson-path>`, and summarize what your figure or metrics show. Keep the random seed when you want to repeat a run.
 
-Reusable code can go in the matching phase subpackage under `src/jax_genetics/`. The tests check the environment and leave the modeling exercises to you. Save downloaded datasets under `data/` and local outputs under `results/`. Git ignores both directories' contents.
+Reusable code belongs in the matching phase subpackage under `src/jax_genetics/`. The completed single-locus inheritance functions are in `jax_genetics.foundations.inheritance`, and the complete-dominance functions are in `jax_genetics.foundations.dominance`. Lesson scripts import these functions to build on earlier work. The tests check the environment and completed models; unfinished exercises are left to you. Save downloaded datasets under `data/` and local outputs under `results/`. Git ignores both directories' contents.
 
 ## Course map
 
