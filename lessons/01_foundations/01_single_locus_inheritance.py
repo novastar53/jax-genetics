@@ -12,9 +12,9 @@ of G copies. AA is 0, AG is 1, and GG is 2. Each diploid parent transmits one
 of its two alleles with equal probability. Assume the two transmissions are
 independent.
 
-Build
+Build (implement in src/jax_genetics/foundations/inheritance.py)
 
-Implement the function below in JAX. Each parent is encoded as 0, 1, or 2.
+Implement the inheritance simulator in JAX. Each parent is encoded as 0, 1, or 2.
 Return a JAX array of integer genotype counts with shape `(num_offspring,)` and
 values in `{0, 1, 2}`. Use the supplied random key and keep the two parental
 transmission draws independent.
