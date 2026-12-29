@@ -6,11 +6,12 @@ A phenotype is an observable trait. With complete dominance, a heterozygote
 shares its phenotype with one of the homozygotes. The rule for transmitting
 alleles is the same in either dominance scenario.
 
-Build
+Build (implement in src/jax_genetics/foundations/dominance.py)
 
 Reuse the complete-dominance phenotype mapping from the foundations package
-and extend it to incomplete dominance. Use your Lesson 1 simulator to produce
-the offspring genotypes.
+and extend it to incomplete dominance. Implement the empirical phenotype PMF
+and extend the theoretical probabilities to handle both rules. Use your Lesson 1
+simulator to produce the offspring genotypes.
 
 Experiment
 
@@ -25,34 +26,27 @@ in the phenotype mapping can change the observed categories.
 """
 
 import jax
-import jax.numpy as jnp
 
-from jax_genetics.foundations.dominance import (
-    genotype_to_phenotype,
-    theoretical_phenotype_probabilities,
-)
-from jax_genetics.foundations.inheritance import simulate_inheritance
+from jax_genetics.foundations import dominance, inheritance
 
 parental_cross = (1, 1)  # AG × AG
+num_offspring = 100_000
 
 
 def main():
-    # Check the complete-dominance mapping on the original test case.
-    genotypes = jnp.array([0, 1, 2, 0, 2, 1, 1, 0])
-    expected_output = jnp.array([0, 1, 1, 0, 1, 1, 1, 0])
-    output = genotype_to_phenotype(genotypes)
-    assert jnp.all(jnp.isclose(expected_output, output))
-
     gm, gf = parental_cross
-    genotypes = simulate_inheritance(jax.random.key(0), gm, gf, 100_000)
-    complete_phenotypes = genotype_to_phenotype(genotypes)
-    complete_theoretical = theoretical_phenotype_probabilities(gm, gf)
+    genotypes = inheritance.simulate_inheritance(
+        jax.random.key(0), gm, gf, num_offspring
+    )
 
-    assert complete_phenotypes.shape == genotypes.shape
-    print("Theoretical complete-dominance probabilities:", complete_theoretical)
+    for rule in ("complete", "incomplete"):
+        phenotypes = dominance.genotype_to_phenotype(genotypes, dominance=rule)
+        expected = dominance.theoretical_phenotype_probabilities(gm, gf, dominance=rule)
+        empirical = dominance.estimate_phenotype_probabilities(
+            phenotypes, dominance=rule
+        )
+        print(f"{rule}: observed={empirical}, expected={expected}")
 
-    # TODO: Estimate the empirical complete-dominance phenotype frequencies.
-    # TODO: Implement incomplete dominance, reusing these exact genotype samples.
     # TODO: Plot and compare the phenotype frequencies for both settings.
 
 

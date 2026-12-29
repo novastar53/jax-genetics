@@ -65,3 +65,15 @@ def test_complete_dominance_mapping():
     genotypes = jnp.array([0, 1, 2, 0, 2, 1, 1, 0])
     expected = jnp.array([0, 1, 1, 0, 1, 1, 1, 0])
     assert jnp.array_equal(genotype_to_phenotype(genotypes), expected)
+
+
+def test_complete_dominance_explicit_rule():
+    genotypes = jnp.array([0, 1, 2])
+    assert jnp.array_equal(
+        genotype_to_phenotype(genotypes, dominance="complete"),
+        genotype_to_phenotype(genotypes),
+    )
+    assert jnp.array_equal(
+        theoretical_phenotype_probabilities(1, 1, dominance="complete"),
+        theoretical_phenotype_probabilities(1, 1),
+    )
